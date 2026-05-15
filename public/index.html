@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Graph Explorer</title>
+  <script src="assets/js/d3.v7.min.js" defer></script>
+  <script src="assets/js/graph.js" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <h1>Movie Graph Explorer</h1>
+    <p>Explore movies, actors, directors, genres, keywords, and companies.</p>
+
+    <label for="preset-query">Preset Queries</label>
+    <select id="preset-query">
+      <option value="">Choose a query</option>
+      <option value="MATCH p=(a:Person)-[:ACTED_IN]->(m:Movie)-[:IN_GENRE]->(g:Genre) RETURN p LIMIT 50">Actors → Movies → Genres</option>
+      <option value="MATCH p=(d:Person)-[:DIRECTED]->(m:Movie)<-[:ACTED_IN]-(a:Person) RETURN p LIMIT 50">Directors → Movies ← Actors</option>
+      <option value="MATCH p=(m:Movie)-[:HAS_KEYWORD]->(k:Keyword) WHERE k.name CONTAINS 'love' RETURN p LIMIT 50">Movies with Love Keyword</option>
+      <option value="MATCH p=(c:Company)-[:PRODUCED]->(m:Movie)-[:IN_GENRE]->(g:Genre) RETURN p LIMIT 50">Companies → Movies → Genres</option>
+      <option value="MATCH p=(a:Person)-[:ACTED_IN]->(m:Movie)<-[:ACTED_IN]-(b:Person) WHERE a.name = 'Tom Hanks' RETURN p LIMIT 50">Tom Hanks Co-Actors</option>
+    </select>
+
+    <label for="cypher-query">Cypher Query</label>
+    <textarea id="cypher-query">MATCH p=(a:Person)-[:ACTED_IN]->(m:Movie)-[:IN_GENRE]->(g:Genre) RETURN p LIMIT 50</textarea>
+
+    <button id="query-btn">Run Query</button>
+
+    <div id="stats">Run a query to view graph stats.</div>
+
+    <div id="legend">
+      <h2>Legend</h2>
+      <div><span class="dot movie"></span>Movie</div>
+      <div><span class="dot person"></span>Person</div>
+      <div><span class="dot genre"></span>Genre</div>
+      <div><span class="dot keyword"></span>Keyword</div>
+      <div><span class="dot company"></span>Company</div>
+    </div>
+  </aside>
+
+  <main id="graph-area">
+    <svg></svg>
+    <div id="tooltip"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,172 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+  color: #111827;
+}
+
+#sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 100vh;
+  padding: 18px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+p {
+  margin: 0 0 18px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+select,
+textarea,
+button {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+select {
+  padding: 10px;
+}
+
+textarea {
+  height: 130px;
+  padding: 10px;
+  resize: none;
+  font-family: Consolas, monospace;
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+#stats {
+  margin-top: 14px;
+  padding: 10px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+#legend {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+#legend h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+#legend div {
+  margin: 8px 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.movie { background: #2563eb; }
+.person { background: #dc2626; }
+.genre { background: #16a34a; }
+.keyword { background: #9333ea; }
+.company { background: #f97316; }
+
+#graph-area {
+  margin-left: 340px;
+  width: calc(100vw - 340px);
+  height: 100vh;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+line {
+  stroke: #9ca3af;
+  stroke-opacity: 0.7;
+}
+
+circle {
+  stroke: #ffffff;
+  stroke-width: 2px;
+  cursor: pointer;
+}
+
+text {
+  font-size: 12px;
+  pointer-events: none;
+  fill: #111827;
+}
+
+.Movie {
+  fill: #2563eb;
+}
+
+.Person {
+  fill: #dc2626;
+}
+
+.Genre {
+  fill: #16a34a;
+}
+
+.Keyword {
+  fill: #9333ea;
+}
+
+.Company {
+  fill: #f97316;
+}
+
+#tooltip {
+  position: fixed;
+  display: none;
+  max-width: 280px;
+  padding: 10px;
+  background: #111827;
+  color: white;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+  z-index: 20;
+}
